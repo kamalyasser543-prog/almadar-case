@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>البوابة الرسمية — وحدة مراجعة القضايا المغلقة | مدينة الروضة</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+      background: #f4f3ef;
+      color: #111827;
+    }
+    .font-kufi { font-family: 'Noto Kufi Arabic', 'Noto Sans Arabic', sans-serif; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .hint-body { display: none; }
+    .hint-body.open { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #1e293b;
+      border-bottom: 3px solid #92400e;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP OFFICIAL GOVERNMENT STRIP -->
+  <div class="bg-[#0f2238] text-[#e5e7eb] text-[11px] border-b border-amber-700/60">
+    <div class="max-w-5xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <span>الموقع الرسمي الإلكتروني — هيئة الرقابة والتحقيقات الخاصة بمدينة الروضة</span>
+      <span class="ltr text-amber-300 font-semibold">REF: MDR-2026-1015</span>
+    </div>
+  </div>
+
+  <!-- OFFICIAL AGENCY HEADER -->
+  <header class="bg-white border-b-2 border-[#0f2238] sticky top-0 z-40 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-[#0f2238] border-2 border-amber-600 flex items-center justify-center text-amber-400 font-kufi font-bold text-lg shadow-sm">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3L4 7v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V7l-8-4z"/>
+            <path d="M12 8v8M9 12h6"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-kufi font-bold text-base sm:text-lg text-[#0f2238] leading-tight">وحدة مراجعة القضايا المغلقة</h1>
+          <p class="text-xs text-slate-600">بوابة التحقق الإلكتروني وتصديق نتائج الملفات الجنائية — مدينة الروضة</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 text-xs">
+        <span id="prog-1" class="px-2.5 py-1 rounded bg-slate-100 border border-slate-300 text-slate-600 font-semibold">المرحلة 1</span>
+        <span id="prog-2" class="px-2.5 py-1 rounded bg-slate-100 border border-slate-300 text-slate-600 font-semibold">المرحلة 2</span>
+        <span id="prog-3" class="px-2.5 py-1 rounded bg-slate-100 border border-slate-300 text-slate-600 font-semibold">المرحلة 3</span>
+      </div>
+    </div>
+
+    <nav class="bg-slate-100 border-t border-slate-200 overflow-x-auto">
+      <div class="max-w-5xl mx-auto px-4 flex items-center gap-1 whitespace-nowrap text-xs sm:text-sm">
+        <button data-view="check-1" class="tab-btn active px-4 py-2.5 text-slate-700 hover:bg-white/70 transition font-medium">نموذج التحقق (1)</button>
+        <button data-view="check-2" class="tab-btn px-4 py-2.5 text-slate-700 hover:bg-white/70 transition font-medium">نموذج التحقق (2)</button>
+        <button data-view="check-3" class="tab-btn px-4 py-2.5 text-slate-700 hover:bg-white/70 transition font-medium">محضر الاتهام النهائي (3)</button>
+        <button data-view="notes" class="tab-btn px-4 py-2.5 text-slate-700 hover:bg-white/70 transition font-medium">دفتر المحقق والمشتبه بهم</button>
+      </div>
+    </nav>
+  </header>
+
+  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden max-w-sm rounded-lg bg-[#0f2238] text-white px-4 py-3 text-sm shadow-xl border-r-4 border-amber-500"></div>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8">
+
+    <!-- ================= CHECK 1 ================= -->
+    <section id="view-check-1" class="view-section">
+      <div class="bg-white rounded-md border-2 border-[#0f2238] p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+          <span class="px-2.5 py-1 rounded-sm bg-[#0f2238] text-white text-xs font-bold">نموذج رسمي — المرحلة الأولى (الملف 1)</span>
+          <span class="ltr text-xs font-bold text-slate-500">FORM: QR-CHECK-1</span>
+        </div>
+        <h2 class="font-kufi font-bold text-lg sm:text-xl text-[#0f2238] mb-2">إثبات الدخول غير المصرح به إلى الطابق الرابع</h2>
+        <p class="text-sm text-slate-600 mb-5 leading-relaxed">يُرجى إدخال رمز البطاقة الاحتياطية المرصودة ليلة الخميس 15 أكتوبر وتوقيت الدخول الدقيق وفقاً لسجلات مبنى شركة «المدار».</p>
+
+        <form id="form-check-1" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-800 mb-1">رمز البطاقة الاحتياطية</label>
+            <input id="c1-card" type="text" required placeholder="مثال: X-00" class="w-full px-3 py-2.5 rounded border border-slate-400 bg-slate-50 text-slate-900 text-sm ltr focus:outline-none focus:ring-2 focus:ring-[#0f2238]">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-800 mb-1">توقيت الدخول إلى الطابق الرابع</label>
+            <input id="c1-time" type="text" required placeholder="مثال: 8:00" class="w-full px-3 py-2.5 rounded border border-slate-400 bg-slate-50 text-slate-900 text-sm ltr focus:outline-none focus:ring-2 focus:ring-[#0f2238]">
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded bg-[#0f2238] hover:bg-[#1b3656] text-white font-semibold text-sm transition">اعتماد والتحقق من الإجابة</button>
+        </form>
+        <div id="c1-result" class="mt-4 hidden"></div>
+
+        <div class="mt-7 pt-5 border-t border-slate-200">
+          <h3 class="font-kufi font-bold text-xs sm:text-sm text-slate-700 mb-2.5">ملاحق المساعدة والتلميحات السرية (مغلقة افتراضياً)</h3>
+          <div class="space-y-2">
+            <div class="border border-slate-300 rounded overflow-hidden">
+              <button type="button" data-hint-toggle="h1-1" class="w-full text-right px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 flex justify-between items-center"><span>تلميح (1/3) — أين أبحث؟</span><span>إظهار ▾</span></button>
+              <div id="h1-1" class="hint-body px-4 py-3 text-xs sm:text-sm text-slate-700 bg-white border-t border-slate-200">ادخل على موقع شركة «المدار»، واضغط على <strong>«سجلات المبنى»</strong> ثم اضبط فلتر الوقت على «بعد 8:00 م».</div>
+            </div>
+            <div class="border border-slate-300 rounded overflow-hidden">
+              <button type="button" data-hint-toggle="h1-2" class="w-full text-right px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 flex justify-between items-center"><span>تلميح (2/3) — ما الشيء الغريب؟</span><span>إظهار ▾</span></button>
+              <div id="h1-2" class="hint-body px-4 py-3 text-xs sm:text-sm text-slate-700 bg-white border-t border-slate-200">التقرير الأمني الأولي نفى دخول أي موظف بعد 8:00 م. ابحث عن حركة ببطاقة غير معرّفة على باب <strong>سلم الطوارئ</strong>.</div>
+            </div>
+            <div class="border border-slate-300 rounded overflow-hidden">
+              <button type="button" data-hint-toggle="h1-3" class="w-full text-right px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 flex justify-between items-center"><span>تلميح (3/3) — إشارة مباشرة</span><span>إظهار ▾</span></button>
+              <div id="h1-3" class="hint-body px-4 py-3 text-xs sm:text-sm text-slate-700 bg-white border-t border-slate-200">الرمز يبدأ بحرف <span class="ltr font-bold text-amber-800">V</span> ورقمه <span class="ltr font-bold text-amber-800">09</span>، ودخلت قبل ساعة الوفاة (<span class="ltr">9:03</span>) بـ 21 دقيقة.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHECK 2 ================= -->
+    <section id="view-check-2" class="view-section hidden">
+      <div class="bg-white rounded-md border-2 border-[#0f2238] p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+          <span class="px-2.5 py-1 rounded-sm bg-amber-700 text-white text-xs font-bold">نموذج رسمي — المرحلة الثانية (الملف 2)</span>
+          <span class="ltr text-xs font-bold text-slate-500">FORM: QR-CHECK-2</span>
+        </div>
+        <h2 class="font-kufi font-bold text-lg sm:text-xl text-[#0f2238] mb-2">حصر الاشتباه وتحديد المادة السامة والدافع</h2>
+        <p class="text-sm text-slate-600 mb-5">يُرجى تسجيل خلاصة فحص إثباتات البراءة وتقريري السموم والتدقيق المالي قبل فتح الملف (3).</p>
+
+        <form id="form-check-2" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-800 mb-1">المشتبه به الوحيد بلا إثبات براءة</label>
+            <select id="c2-suspect" required class="w-full px-3 py-2.5 rounded border border-slate-400 bg-slate-50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f2238]">
+              <option value="">-- اختر اسماً --</option>
+              <option value="لمياء الكيلاني">لمياء الكيلاني (COO)</option>
+              <option value="نادر الصباغ">نادر الصباغ (المستشار القانوني)</option>
+              <option value="رنا المنصور">رنا المنصور (العلاقات العامة)</option>
+              <option value="فؤاد بدران">فؤاد بدران (رئيس الأمن)</option>
+              <option value="زياد الحداد">زياد الحداد (CFO)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-800 mb-1">اسم المادة الدوائية السامة</label>
+            <input id="c2-drug" type="text" required placeholder="اكتب اسم الدواء كما ورد في تقرير السموم" class="w-full px-3 py-2.5 rounded border border-slate-400 bg-slate-50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f2238]">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-800 mb-1">إجمالي المبلغ المختلس (بالدولار)</label>
+            <input id="c2-amount" type="text" required placeholder="مثال: 1000000" class="w-full px-3 py-2.5 rounded border border-slate-400 bg-slate-50 text-slate-900 text-sm ltr focus:outline-none focus:ring-2 focus:ring-[#0f2238]">
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm transition">اعتماد والتحقق من الإجابة</button>
+        </form>
+        <div id="c2-result" class="mt-4 hidden"></div>
+
+        <div class="mt-7 pt-5 border-t border-slate-200">
+          <h3 class="font-kufi font-bold text-xs sm:text-sm text-slate-700 mb-2.5">ملاحق المساعدة والتلميحات السرية (مغلقة افتراضياً)</h3>
+          <div class="space-y-2">
+            <div class="border border-slate-300 rounded overflow-hidden">
+              <button type="button" data-hint-toggle="h2-1" class="w-full text-right px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 flex justify-between items-center"><span>تلميح (1/3) — مقارنة الإثباتات</span><span>إظهار ▾</span></button>
+              <div id="h2-1" class="hint-body px-4 py-3 text-xs sm:text-sm text-slate-700 bg-white border-t border-slate-200">الأربعة الآخرون لديهم أدلة تقطع بوجودهم خارج المسرح بين 8:42 م و9:03 م. من الوحيد الذي تترك فاتورته ثغرة ساعتين؟</div>
+            </div>
+            <div class="border border-slate-300 rounded overflow-hidden">
+              <button type="button" data-hint-toggle="h2-2" class="w-full text-right px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 flex justify-between items-center"><span>تلميح (2/3) — كلمة سر بريد طارق</span><span>إظهار ▾</span></button>
+              <div id="h2-2" class="hint-body px-4 py-3 text-xs sm:text-sm text-slate-700 bg-white border-t border-slate-200">ادمج ما دوّنه طارق في مفكرته (<span class="ltr font-semibold text-amber-800">Nomou</span>) مع سنة تأسيس شركة المدار في موقعها الرسمي (<span class="ltr font-semibold text-amber-800">2016</span>).</div>
+            </div>
+            <div class="border border-slate-300 rounded overflow-hidden">
+              <button type="button" data-hint-toggle="h2-3" class="w-full text-right px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 flex justify-between items-center"><span>تلميح (3/3) — قراءة بريد القاتل</span><span>إظهار ▾</span></button>
+              <div id="h2-3" class="hint-body px-4 py-3 text-xs sm:text-sm text-slate-700 bg-white border-t border-slate-200">افتح مجلد <strong>المهملات</strong> في بريد طارق لتجد كلمة السر المؤقتة (<span class="ltr font-bold text-amber-800">Almadar2026#</span>) وجرّبها على بريد زياد الحداد.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHECK 3 (FINAL) ================= -->
+    <section id="view-check-3" class="view-section hidden">
+      <div class="bg-white rounded-md border-2 border-[#0f2238] p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+          <span class="px-2.5 py-1 rounded-sm bg-emerald-800 text-white text-xs font-bold">محضر الاتهام النهائي — المرحلة الثالثة</span>
+          <span class="ltr text-xs font-bold text-slate-500">FORM: QR-CHECK-3</span>
+        </div>
+        <h2 class="font-kufi font-bold text-lg sm:text-xl text-[#0f2238] mb-2">إغلاق قضية «آخر صفقة» وتوجيه الاتهام</h2>
+        <p class="text-sm text-slate-600 mb-5">حدد الجاني الوحيد واختر <strong>الأدلة الثلاثة القاطعة فقط</strong> التي تُثبت تورطه المباشر.</p>
+
+        <form id="form-check-3" class="space-y-5">
+          <div>
+            <label class="block text-sm font-semibold text-slate-800 mb-1">اسم المتهم الرئيسي (القاتل الوحيد)</label>
+            <select id="c3-killer" required class="w-full px-3 py-2.5 rounded border border-slate-400 bg-slate-50 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700">
+              <option value="">-- اختر الجاني --</option>
+              <option value="لمياء الكيلاني">لمياء الكيلاني</option>
+              <option value="نادر الصباغ">نادر الصباغ</option>
+              <option value="رنا المنصور">رنا المنصور</option>
+              <option value="فؤاد بدران">فؤاد بدران</option>
+              <option value="زياد الحداد">زياد الحداد</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-semibold text-slate-800 mb-2">اختر 3 أدلة متقاطعة فقط (الدافع + الوسيلة + الفرصة)</label>
+            <div class="space-y-2 text-sm" id="c3-clues">
+              <label class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-300 hover:bg-slate-100 cursor-pointer">
+                <input type="checkbox" value="v09" class="mt-1 w-4 h-4 accent-[#0f2238]">
+                <span>دفتر الأمن وسجل الدخول الرقمي للبطاقة الاحتياطية <span class="ltr font-semibold text-red-800">V-09</span> غير المُرجعة (8:42–8:55 م).</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-300 hover:bg-slate-100 cursor-pointer">
+                <input type="checkbox" value="lamia_arg" class="mt-1 w-4 h-4 accent-[#0f2238]">
+                <span>الشجار الذي سمعته السكرتيرة دينا يوم الثلاثاء حول تجميد ترقية لمياء.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-300 hover:bg-slate-100 cursor-pointer">
+                <input type="checkbox" value="gap" class="mt-1 w-4 h-4 accent-[#0f2238]">
+                <span>فاتورة مطعم «الياسمين» الساعة 9:35 م مع مسافة 18 دقيقة فقط، مما يكشف ثغرة زمنية لساعتين.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-300 hover:bg-slate-100 cursor-pointer">
+                <input type="checkbox" value="c04_glitch" class="mt-1 w-4 h-4 accent-[#0f2238]">
+                <span>انقطاع كاميرا <span class="ltr">C-04</span> القصير الذي أخفاه فؤاد خوفاً من الفصل.</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-300 hover:bg-slate-100 cursor-pointer">
+                <input type="checkbox" value="emails" class="mt-1 w-4 h-4 accent-[#0f2238]">
+                <span>بريد زياد الحداد: تأكيد طلب «أتينوكور 100» من صيدلية الشفاء ومراسلات تحويلات «أفق للتوريدات».</span>
+              </label>
+              <label class="flex items-start gap-2.5 p-2.5 rounded bg-slate-50 border border-slate-300 hover:bg-slate-100 cursor-pointer">
+                <input type="checkbox" value="rana_budget" class="mt-1 w-4 h-4 accent-[#0f2238]">
+                <span>توبيخ رنا المنصور يوم الأربعاء بسبب تجاوز الميزانية الدعائية بنسبة 12%.</span>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-sm transition">تصديق الاتهام النهائي</button>
+        </form>
+        <div id="c3-result" class="mt-4 hidden"></div>
+
+        <div class="mt-7 pt-5 border-t border-slate-200">
+          <h3 class="font-kufi font-bold text-xs sm:text-sm text-slate-700 mb-2.5">ملاحق المساعدة والتلميحات السرية (مغلقة افتراضياً)</h3>
+          <div class="space-y-2">
+            <div class="border border-slate-300 rounded overflow-hidden">
+              <button type="button" data-hint-toggle="h3-1" class="w-full text-right px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 flex justify-between items-center"><span>تلميح (1/2) — تجاهل الخيوط المضللة</span><span>إظهار ▾</span></button>
+              <div id="h3-1" class="hint-body px-4 py-3 text-xs sm:text-sm text-slate-700 bg-white border-t border-slate-200">خلافات العمل والانفعال ليست دليلاً جنائياً إذا ثبتت براءة أصحابها زمنياً. ركّز على ما يخص <strong>القاتل وحده</strong>.</div>
+            </div>
+            <div class="border border-slate-300 rounded overflow-hidden">
+              <button type="button" data-hint-toggle="h3-2" class="w-full text-right px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 flex justify-between items-center"><span>تلميح (2/2) — أركان الجريمة الثلاثة</span><span>إظهار ▾</span></button>
+              <div id="h3-2" class="hint-body px-4 py-3 text-xs sm:text-sm text-slate-700 bg-white border-t border-slate-200">اختر دليلاً يثبت <strong>الدخول السري</strong> (<span class="ltr">V-09</span>)، ودليلاً يثبت <strong>انهيار الذريعة الزمنية</strong> (فاتورة 9:35 م)، ودليلاً يثبت <strong>الدافع والسم</strong> (البريد).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DETECTIVE SCRATCHPAD ================= -->
+    <section id="view-notes" class="view-section hidden">
+      <div class="bg-white rounded-md border-2 border-[#0f2238] p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+          <div>
+            <h2 class="font-kufi font-bold text-lg text-[#0f2238]">دفتر المحقق وتقييم المشتبه بهم</h2>
+            <p class="text-xs text-slate-500">تُحفظ الملاحظات تلقائياً داخل هذا المتصفح فقط.</p>
+          </div>
+          <button id="clear-notes-btn" class="px-3 py-1.5 rounded border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-100">مسح الملاحظات</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 mb-4" id="suspect-toggles"></div>
+        <textarea id="team-notes" rows="8" placeholder="دوّنوا هنا استنتاجاتكم وربط التوقيتات والأدلة..." class="w-full p-3.5 rounded border border-slate-400 bg-slate-50 text-slate-900 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#0f2238]"></textarea>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#0f2238] text-slate-300 text-xs text-center py-4 px-4 border-t-2 border-amber-700">
+    البوابة الإلكترونية الرسمية — وحدة مراجعة القضايا المغلقة، مدينة الروضة | ملف قضية رقم <span class="ltr text-amber-300">MDR-2026-1015</span>
+  </footer>
+
+  <script>
+    const SUSPECTS = ["زياد الحداد", "لمياء الكيلاني", "نادر الصباغ", "رنا المنصور", "فؤاد بدران"];
+    const state = { progress: { c1: false, c2: false, c3: false }, suspectStatus: {}, notes: "" };
+
+    try {
+      const saved = localStorage.getItem("investigation_portal_state_v1");
+      if (saved) {
+        const p = JSON.parse(saved);
+        if (p.progress) state.progress = p.progress;
+        if (p.suspectStatus) state.suspectStatus = p.suspectStatus;
+        if (typeof p.notes === "string") state.notes = p.notes;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem("investigation_portal_state_v1", JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => t.classList.add("hidden"), 3200);
+    }
+
+    function updateProgressUI() {
+      [1, 2, 3].forEach(n => {
+        const el = document.getElementById(`prog-${n}`);
+        if (state.progress[`c${n}`]) {
+          el.className = "px-2.5 py-1 rounded bg-emerald-100 border border-emerald-600 text-emerald-900 font-bold";
+          el.textContent = `المرحلة ${n} ✓`;
+        }
+      });
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.add("hidden"));
+      const el = document.getElementById(`view-${name}`);
+      if (el) el.classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      try { history.replaceState(null, "", `#${name}`); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+
+    document.querySelectorAll("[data-hint-toggle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const body = document.getElementById(btn.dataset.hintToggle);
+        const open = body.classList.toggle("open");
+        btn.lastElementChild.textContent = open ? "إخفاء ▴" : "إظهار ▾";
+      });
+    });
+
+    document.getElementById("form-check-1").addEventListener("submit", e => {
+      e.preventDefault();
+      const card = document.getElementById("c1-card").value.trim().toUpperCase().replace(/\s+/g, "");
+      const time = document.getElementById("c1-time").value.trim().replace("م", "").replace(/\s+/g, "");
+      const res = document.getElementById("c1-result");
+      res.classList.remove("hidden");
+      if ((card === "V-09" || card === "V09") && (time.includes("8:42") || time.includes("08:42") || time.includes("20:42"))) {
+        state.progress.c1 = true; saveState(); updateProgressUI();
+        res.innerHTML = `<div class="p-4 rounded bg-emerald-50 border-2 border-emerald-700 text-emerald-900 text-sm"><strong class="font-kufi block text-base mb-1">✓ تم الاعتماد! أُعيد فتح القضية رسمياً</strong>يمكنكم الآن فتح <strong>الملف (2) — التحقيق المتعمق</strong>.</div>`;
+        showToast("تم اجتياز المرحلة (1) بنجاح.");
+      } else {
+        res.innerHTML = `<div class="p-4 rounded bg-red-50 border border-red-400 text-red-900 text-sm"><strong>البيانات غير مطابقة.</strong> راجعوا سجل البطاقات الذكية في موقع شركة «المدار».</div>`;
+      }
+    });
+
+    document.getElementById("form-check-2").addEventListener("submit", e => {
+      e.preventDefault();
+      const s = document.getElementById("c2-suspect").value;
+      const d = document.getElementById("c2-drug").value.trim();
+      const a = document.getElementById("c2-amount").value.replace(/[,$\s]/g, "");
+      const res = document.getElementById("c2-result");
+      res.classList.remove("hidden");
+      if (s === "زياد الحداد" && (d.includes("أتينوكور") || d.includes("اتينوكور")) && (a.includes("1850000") || a.includes("1.85"))) {
+        state.progress.c2 = true; saveState(); updateProgressUI();
+        res.innerHTML = `<div class="p-4 rounded bg-emerald-50 border-2 border-emerald-700 text-emerald-900 text-sm"><strong class="font-kufi block text-base mb-1">✓ تم الاعتماد! الدائرة حُسمت</strong>يمكنكم الآن فتح <strong>الملف (3) — الحسم</strong>.</div>`;
+        showToast("تم اجتياز المرحلة (2) بنجاح.");
+      } else {
+        res.innerHTML = `<div class="p-4 rounded bg-red-50 border border-red-400 text-red-900 text-sm"><strong>أحد العناصر يحتاج مراجعة.</strong> تأكدوا من الإثباتات واسم الدواء ومجموع التحويلات.</div>`;
+      }
+    });
+
+    document.getElementById("form-check-3").addEventListener("submit", e => {
+      e.preventDefault();
+      const killer = document.getElementById("c3-killer").value;
+      const checked = Array.from(document.querySelectorAll("#c3-clues input:checked")).map(i => i.value);
+      const res = document.getElementById("c3-result");
+      const ok = killer === "زياد الحداد" && checked.length === 3 && ["v09", "gap", "emails"].every(x => checked.includes(x));
+      res.classList.remove("hidden");
+      if (ok) {
+        state.progress.c3 = true; saveState(); updateProgressUI();
+        res.innerHTML = `<div class="p-5 rounded bg-emerald-50 border-2 border-emerald-700 text-emerald-900 text-sm text-center"><strong class="font-kufi block text-lg mb-1">✓ تم تصديق الاتهام وإغلاق القضية رسمياً!</strong>أدلة قاطعة تدين <strong>زياد الحداد</strong>. يمكنكم الآن فتح <strong>الصفحات المغلقة (8–11) من الملف (3)</strong> لقراءة الاعتراف الكامل.</div>`;
+        if (typeof confetti === "function") confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 } });
+        showToast("تهانينا! حللتم قضية «آخر صفقة».");
+      } else {
+        res.innerHTML = `<div class="p-4 rounded bg-red-50 border border-red-400 text-red-900 text-sm"><strong>راجعوا الاختيار.</strong> تأكدوا من تحديد الجاني و<strong>3 أدلة قاطعة فقط</strong>.</div>`;
+      }
+    });
+
+    function renderSuspectToggles() {
+      const box = document.getElementById("suspect-toggles");
+      box.innerHTML = SUSPECTS.map(name => {
+        const st = state.suspectStatus[name] || "مشتبه";
+        const cls = st === "بريء" ? "bg-emerald-50 border-emerald-600 text-emerald-900" : "bg-slate-50 border-slate-400 text-slate-900";
+        return `<button type="button" data-sus="${name}" class="p-2.5 rounded border text-xs font-semibold transition ${cls}">
+          <div>${name}</div>
+          <div class="text-[11px] opacity-80 mt-0.5">${st === "بريء" ? "✓ بريء" : "؟ مشتبه"}</div>
+        </button>`;
+      }).join("");
+      box.querySelectorAll("[data-sus]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const n = btn.dataset.sus;
+          state.suspectStatus[n] = state.suspectStatus[n] === "بريء" ? "مشتبه" : "بريء";
+          saveState();
+          renderSuspectToggles();
+        });
+      });
+    }
+
+    const notesEl = document.getElementById("team-notes");
+    notesEl.value = state.notes;
+    notesEl.addEventListener("input", () => { state.notes = notesEl.value; saveState(); });
+    document.getElementById("clear-notes-btn").addEventListener("click", () => {
+      state.notes = ""; notesEl.value = ""; state.suspectStatus = {};
+      saveState(); renderSuspectToggles(); showToast("تم مسح الملاحظات.");
+    });
+
+    renderSuspectToggles();
+    updateProgressUI();
+    const h = location.hash.replace("#", "");
+    if (["check-1", "check-2", "check-3", "notes"].includes(h)) switchView(h);
+  </script>
+</body>
+</html>

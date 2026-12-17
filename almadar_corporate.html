@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شركة المدار للاستثمارات المالية | الموقع الرسمي</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .font-kufi { font-family: 'Noto Kufi Arabic', 'Noto Sans Arabic', sans-serif; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .nav-btn.active { color: #b45309; border-bottom: 2px solid #b45309; font-weight: 700; }
+    .mail-row.active { background: #eff6ff; border-right: 4px solid #1d4ed8; }
+    .mail-row.unread .mail-subj { font-weight: 700; color: #0f172a; }
+    .badge-warn { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
+    .badge-ok { background: #dcfce7; color: #166534; border: 1px solid #22c55e; }
+    .badge-alert { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-slate-950 text-slate-300 text-xs">
+    <div class="max-w-7xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <span>مدينة الروضة — برج الأعمال، شارع الاستقلال المالي</span>
+      <div class="flex items-center gap-4">
+        <span class="ltr">+00 800 442 2016</span>
+        <span class="ltr">info@almadar-invest.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CORPORATE NAVBAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <button type="button" data-view="home" class="flex items-center gap-2.5 text-right">
+        <div class="w-10 h-10 rounded-lg bg-slate-900 text-amber-500 flex items-center justify-center font-kufi font-bold text-xl">م</div>
+        <div>
+          <div class="font-kufi font-bold text-base text-slate-900 leading-tight">شركة المدار</div>
+          <div class="text-[11px] text-slate-500">للاستثمارات المالية</div>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700 h-full">
+        <button data-view="home" class="nav-btn active h-full flex items-center transition hover:text-amber-700">الرئيسية</button>
+        <button data-view="projects" class="nav-btn h-full flex items-center transition hover:text-amber-700">الصناديق والمشاريع</button>
+        <button data-view="team" class="nav-btn h-full flex items-center transition hover:text-amber-700">فريق العمل</button>
+        <button data-view="news" class="nav-btn h-full flex items-center transition hover:text-amber-700">الأخبار والإعلانات</button>
+        <button data-view="contact" class="nav-btn h-full flex items-center transition hover:text-amber-700">تواصل معنا</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button data-view="security" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">سجلات المبنى</button>
+        <button data-view="mail" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition">بريد الموظفين</button>
+      </div>
+    </div>
+
+    <!-- MOBILE NAV -->
+    <div class="md:hidden border-t border-slate-100 px-3 py-2 flex items-center gap-3 overflow-x-auto text-xs font-medium text-slate-700 whitespace-nowrap">
+      <button data-view="home" class="nav-btn active pb-1">الرئيسية</button>
+      <button data-view="projects" class="nav-btn pb-1">الصناديق والمشاريع</button>
+      <button data-view="team" class="nav-btn pb-1">فريق العمل</button>
+      <button data-view="news" class="nav-btn pb-1">الأخبار</button>
+      <button data-view="contact" class="nav-btn pb-1">تواصل معنا</button>
+    </div>
+  </header>
+
+  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden max-w-sm rounded-lg bg-slate-900 text-white px-4 py-3 text-sm shadow-xl border border-slate-700"></div>
+
+  <main class="flex-1">
+
+    <!-- ================= HOME (AUTHENTIC CORPORATE LANDING PAGE) ================= -->
+    <section id="view-home" class="view-section">
+      <!-- HERO -->
+      <div class="bg-gradient-to-l from-slate-950 via-slate-900 to-slate-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 py-16 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-600/20 border border-amber-500/40 text-amber-300 text-xs font-semibold mb-4">شريككم الاستثماري الموثوق منذ عام 2016</span>
+            <h1 class="font-kufi font-bold text-3xl sm:text-4xl lg:text-[42px] leading-tight mb-5">
+              نبني قيمة مالية مستدامة برؤية مؤسسية واضحة
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mb-7">
+              تُعد شركة «المدار» للاستثمارات المالية واحدة من المؤسسات الرائدة في إدارة الأصول والصناديق الاستثمارية المتخصصة بمدينة الروضة، حيث نجمع بين الانضباط المالي والتحليل الاستراتيجي لخدمة شركائنا ومستثمرينا.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button data-view="projects" class="px-5 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition">استكشف صناديقنا</button>
+              <button data-view="team" class="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition">تعرّف على القيادة</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+            <div class="bg-white/5 border border-white/10 rounded-xl p-5">
+              <div class="text-2xl sm:text-3xl font-bold text-amber-400">2016</div>
+              <div class="text-xs text-slate-300 mt-1">سنة التأسيس في مدينة الروضة</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-5">
+              <div class="text-2xl sm:text-3xl font-bold text-white">4</div>
+              <div class="text-xs text-slate-300 mt-1">صناديق استثمارية مُدارة</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-5">
+              <div class="text-2xl sm:text-3xl font-bold text-white ltr">$140M+</div>
+              <div class="text-xs text-slate-300 mt-1">إجمالي الأصول تحت الإدارة</div>
+            </div>
+            <div class="bg-white/5 border border-white/10 rounded-xl p-5">
+              <div class="text-2xl sm:text-3xl font-bold text-amber-400">60+</div>
+              <div class="text-xs text-slate-300 mt-1">شريك ومستثمر مؤسسي</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GOALS & VISION -->
+      <div class="max-w-7xl mx-auto px-4 py-14">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="font-kufi font-bold text-2xl text-slate-900 mb-2">أهدافنا الاستراتيجية وقيم العمل</h2>
+          <p class="text-sm text-slate-600">نلتزم بأعلى معايير الحوكمة والشفافية في إدارة رؤوس الأموال وبناء شراكات طويلة الأمد.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-bold mb-4">01</div>
+            <h3 class="font-kufi font-bold text-base text-slate-900 mb-2">النمو المتوازن</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">تعظيم العائد المعدّل حسب المخاطر عبر تنويع المحافظ بين الشركات الناشئة والأصول العقارية والأسهم الإقليمية.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-bold mb-4">02</div>
+            <h3 class="font-kufi font-bold text-base text-slate-900 mb-2">الشفافية والحوكمة</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">تطبيق ضوابط رقابة داخلية ومراجعات تدقيق مستقلة تضمن سلامة كل تحويل مالي والتزامه بسياسات مجلس الإدارة.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+            <div class="w-10 h-10 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-bold mb-4">03</div>
+            <h3 class="font-kufi font-bold text-base text-slate-900 mb-2">الابتكار والتحول الرقمي</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">توظيف الأنظمة الرقمية الحديثة لتسريع عمليات اتخاذ القرار وتطوير البنية التحتية المالية والأمنية للمؤسسة.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERNAL SERVICES BANNER -->
+      <div class="max-w-7xl mx-auto px-4 pb-14">
+        <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="font-kufi font-bold text-lg mb-1">بوابة الموظفين والخدمات الداخلية</h3>
+            <p class="text-sm text-slate-300">يمكن لفريق العمل الدخول إلى البريد المؤسسي أو مراجعة سجلات الدخول والأمن اليومية للمبنى.</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button data-view="mail" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition">تسجيل الدخول للبريد</button>
+            <button data-view="security" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm font-semibold transition">سجلات دخول المبنى</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS & FUNDS ================= -->
+    <section id="view-projects" class="view-section hidden max-w-7xl mx-auto px-4 py-12">
+      <div class="mb-8">
+        <h2 class="font-kufi font-bold text-2xl text-slate-900 mb-2">الصناديق الاستثمارية والمشاريع</h2>
+        <p class="text-sm text-slate-600">محفظة من الحلول المالية المصممة لتلبية تطلعات المستثمرين المؤسسيين والأفراد ذوي الملاءة.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="bg-white rounded-xl border border-amber-300 p-6 shadow-sm">
+          <div class="flex justify-between items-start gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">الصندوق الرئيسي</span>
+            <span class="text-xs font-semibold text-emerald-700">نشط</span>
+          </div>
+          <h3 class="font-kufi font-bold text-lg text-slate-900 mb-2">صندوق النمو الذكي</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">يركز الصندوق على الاستثمار في قطاع التكنولوجيا المالية وسلاسل الإمداد الحديثة. يخضع حالياً لمراجعة مالية دورية قبيل إتمام اتفاقية الاندماج المرتقبة منتصف أكتوبر 2026.</p>
+          <div class="grid grid-cols-2 gap-3 text-xs border-t border-slate-100 pt-3">
+            <div><span class="text-slate-500 block">حجم الصندوق</span><strong class="ltr text-slate-900">$48,500,000</strong></div>
+            <div><span class="text-slate-500 block">سنة الإطلاق</span><strong class="text-slate-900">2019</strong></div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex justify-between items-start gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-bold">أصول ثابتة</span>
+            <span class="text-xs font-semibold text-emerald-700">نشط</span>
+          </div>
+          <h3 class="font-kufi font-bold text-lg text-slate-900 mb-2">صندوق الروضة العقاري</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">محفظة عقارية تجارية وإدارية مدرّة للدخل في قلب مدينة الروضة ومحيط طريق المطار الشرقي.</p>
+          <div class="grid grid-cols-2 gap-3 text-xs border-t border-slate-100 pt-3">
+            <div><span class="text-slate-500 block">حجم الصندوق</span><strong class="ltr text-slate-900">$54,000,000</strong></div>
+            <div><span class="text-slate-500 block">سنة الإطلاق</span><strong class="text-slate-900">2017</strong></div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex justify-between items-start gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-bold">اندماج واستحواذ</span>
+            <span class="text-xs font-semibold text-amber-700">قيد التوقيع</span>
+          </div>
+          <h3 class="font-kufi font-bold text-lg text-slate-900 mb-2">مشروع الاندماج الاستراتيجي 2026</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">شراكة كبرى تهدف إلى توسيع نطاق الخدمات الاستشارية وتمويل الشركات المتوسطة، مع تحديد موعد التوقيع الرسمي يوم الجمعة 16 أكتوبر الساعة 9:00 صباحاً.</p>
+          <div class="grid grid-cols-2 gap-3 text-xs border-t border-slate-100 pt-3">
+            <div><span class="text-slate-500 block">الإشراف التنفيذي</span><strong class="text-slate-900">إدارة العمليات</strong></div>
+            <div><span class="text-slate-500 block">الجهة المراجعة</span><strong class="text-slate-900">لجنة التدقيق</strong></div>
+          </div>
+        </article>
+
+        <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <div class="flex justify-between items-start gap-2 mb-3">
+            <span class="px-2.5 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-bold">رأس مال جريء</span>
+            <span class="text-xs font-semibold text-emerald-700">نشط</span>
+          </div>
+          <h3 class="font-kufi font-bold text-lg text-slate-900 mb-2">مبادرة مسرّعة الأعمال</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">دعم الشركات الناشئة في مراحل النمو الأولى بتمويل مبدئي وإرشاد قانوني ومالي من خبراء «المدار».</p>
+          <div class="grid grid-cols-2 gap-3 text-xs border-t border-slate-100 pt-3">
+            <div><span class="text-slate-500 block">الشركات المدعومة</span><strong class="text-slate-900">14 شركة</strong></div>
+            <div><span class="text-slate-500 block">سنة الإطلاق</span><strong class="text-slate-900">2021</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= TEAM DIRECTORY ================= -->
+    <section id="view-team" class="view-section hidden max-w-7xl mx-auto px-4 py-12">
+      <div class="mb-8">
+        <h2 class="font-kufi font-bold text-2xl text-slate-900 mb-2">الفريق التنفيذي والإدارات</h2>
+        <p class="text-sm text-slate-600">دليل القيادات والإدارات الرئيسية في مقر شركة «المدار» للاستثمارات المالية.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="team-grid"></div>
+    </section>
+
+    <!-- ================= NEWS & ANNOUNCEMENTS ================= -->
+    <section id="view-news" class="view-section hidden max-w-7xl mx-auto px-4 py-12">
+      <div class="mb-8">
+        <h2 class="font-kufi font-bold text-2xl text-slate-900 mb-2">الأخبار والإعلانات المؤسسية</h2>
+        <p class="text-sm text-slate-600">آخر التحديثات والتعاميم الصادرة عن الإدارة العامة وإدارة تقنية المعلومات.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <div class="text-xs text-amber-700 font-semibold mb-1.5">12 أكتوبر 2026 — بيان صحفي</div>
+          <h3 class="font-kufi font-bold text-lg text-slate-900 mb-2">موعد توقيع اتفاقية الاندماج السنوية</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">تستعد شركة «المدار» لاستقبال الشركاء صباح الجمعة 16 أكتوبر الساعة 9:00 صباحاً في قاعة مجلس الإدارة بالطابق الرابع لتوقيع اتفاقية الاندماج الكبرى بعد إتمام المراجعة المالية.</p>
+        </article>
+        <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <div class="text-xs text-amber-700 font-semibold mb-1.5">05 أكتوبر 2026 — تعميم تقنية المعلومات</div>
+          <h3 class="font-kufi font-bold text-lg text-slate-900 mb-2">اكتمال ترقية خادم البريد الإلكتروني الداخلي</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">نُشعر جميع الموظفين باكتمال تحديث نظام البريد (<span class="ltr font-semibold">@almadar-invest.com</span>). يُرجى التأكد من استبدال كلمة المرور المؤقتة فوراً بكلمة مرور شخصية لحماية البيانات المؤسسية.</p>
+        </article>
+        <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <div class="text-xs text-amber-700 font-semibold mb-1.5">28 سبتمبر 2026 — إدارة المرافق والأمن</div>
+          <h3 class="font-kufi font-bold text-lg text-slate-900 mb-2">تحديث ضوابط الدخول عبر سلم الطوارئ</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">نذكّر الزملاء بأن سلم الطوارئ الجانبي يربط المرآب السفلي (<span class="ltr">-1</span>) مباشرةً بالطابق الرابع دون المرور بالاستقبال، وهو مؤمّن بقارئ بطاقات ذكية يوثّق كل حركة مرور إلكترونياً.</p>
+        </article>
+        <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <div class="text-xs text-amber-700 font-semibold mb-1.5">15 سبتمبر 2026 — ذكرى التأسيس</div>
+          <h3 class="font-kufi font-bold text-lg text-slate-900 mb-2">عقد كامل من النمو منذ عام 2016</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">نحتفي بمرور عشر سنوات على تأسيس شركة «المدار» في مدينة الروضة عام <strong>2016</strong>، مجدّدين التزامنا بالنزاهة والابتكار في خدمة مستثمرينا.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="view-contact" class="view-section hidden max-w-5xl mx-auto px-4 py-12">
+      <div class="mb-8">
+        <h2 class="font-kufi font-bold text-2xl text-slate-900 mb-2">تواصل مع شركة «المدار»</h2>
+        <p class="text-sm text-slate-600">يسعد فريق العلاقات العامة وخدمة المستثمرين بتلقي استفساراتكم.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-slate-200 p-6 space-y-4 shadow-sm text-sm">
+          <div>
+            <div class="text-xs text-slate-500 font-semibold">العنوان الرئيسي</div>
+            <div class="font-medium text-slate-900 mt-0.5">برج الأعمال، الطوابق 1–4، شارع الاستقلال المالي، مدينة الروضة</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-semibold">ساعات العمل الرسمية</div>
+            <div class="font-medium text-slate-900 mt-0.5">الأحد – الخميس: 8:30 صباحاً حتى 5:30 مساءً</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-semibold">الهاتف الموحد</div>
+            <div class="font-medium text-slate-900 mt-0.5 ltr">+00 800 442 2016</div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 font-semibold">البريد الرسمي</div>
+            <div class="font-medium text-slate-900 mt-0.5 ltr">info@almadar-invest.com</div>
+          </div>
+        </div>
+        <form id="contact-form" class="bg-white rounded-xl border border-slate-200 p-6 space-y-3.5 shadow-sm">
+          <input type="text" required placeholder="الاسم الكامل" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
+          <input type="email" required placeholder="البريد الإلكتروني" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
+          <textarea rows="4" required placeholder="اكتب رسالتك أو استفسارك..." class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">إرسال الرسالة</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================= BUILDING ACCESS & ELEVATOR LOGS ================= -->
+    <section id="view-security" class="view-section hidden max-w-7xl mx-auto px-4 py-10">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+          <div>
+            <h2 class="font-kufi font-bold text-lg text-slate-900">نظام مراقبة الدخول والمبنى — الخميس 15 أكتوبر</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">أرشيف قارئات البطاقات الذكية وحركة المصاعد (متاح للمراجعة الإدارية).</p>
+          </div>
+          <div class="flex bg-slate-200 p-1 rounded-lg text-xs font-semibold">
+            <button id="subtab-cards" class="px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm">سجل البطاقات الذكية</button>
+            <button id="subtab-elev" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900">حركة المصاعد والكاميرات</button>
+          </div>
+        </div>
+
+        <div id="panel-cards" class="p-4 sm:p-5">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+            <input id="log-search" type="text" placeholder="ابحث بالاسم أو رقم البطاقة (مثال: M-04 أو V-09)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
+            <select id="log-floor" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="all">كل الطوابق والبوابات</option>
+              <option value="البوابة الرئيسية">البوابة الرئيسية</option>
+              <option value="الطابق الرابع">الطابق الرابع</option>
+              <option value="المرآب السفلي (-1)">المرآب السفلي (-1)</option>
+            </select>
+            <select id="log-time" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="all">اليوم بالكامل</option>
+              <option value="evening">المساء (بعد 6:00 م)</option>
+              <option value="after8">بعد 8:00 م</option>
+            </select>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-right text-sm">
+              <thead class="bg-slate-900 text-white text-xs">
+                <tr>
+                  <th class="px-3 py-2.5">الوقت</th>
+                  <th class="px-3 py-2.5">رمز البطاقة</th>
+                  <th class="px-3 py-2.5">الاسم المسجل</th>
+                  <th class="px-3 py-2.5">النقطة / الطابق</th>
+                  <th class="px-3 py-2.5">الحركة</th>
+                  <th class="px-3 py-2.5">ملاحظة النظام</th>
+                </tr>
+              </thead>
+              <tbody id="card-log-body" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">* تُسجل البطاقات الاحتياطية بحرف <span class="ltr font-semibold">V</span>، وتُراجع عهدتها في الدفتر الورقي لدى مكتب الأمن.</p>
+        </div>
+
+        <div id="panel-elev" class="p-4 sm:p-5 hidden">
+          <div class="overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-right text-sm">
+              <thead class="bg-slate-800 text-white text-xs">
+                <tr>
+                  <th class="px-3 py-2.5">الوقت</th>
+                  <th class="px-3 py-2.5">الوحدة</th>
+                  <th class="px-3 py-2.5">من</th>
+                  <th class="px-3 py-2.5">إلى</th>
+                  <th class="px-3 py-2.5">الوصف المسجل</th>
+                </tr>
+              </thead>
+              <tbody id="elev-log-body" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EMPLOYEE WEBMAIL ================= -->
+    <section id="view-mail" class="view-section hidden max-w-6xl mx-auto px-4 py-10">
+      <div id="mail-login-box" class="max-w-md mx-auto bg-white rounded-xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <div class="w-12 h-12 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center mx-auto mb-3 font-kufi font-bold text-xl">@</div>
+          <h2 class="font-kufi font-bold text-xl text-slate-900">بريد الموظفين الداخلي</h2>
+          <p class="text-xs text-slate-500 mt-1"><span class="ltr">@almadar-invest.com</span></p>
+        </div>
+        <form id="mail-login-form" class="space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">البريد الإلكتروني</label>
+            <input id="login-email" type="email" required placeholder="name@almadar-invest.com" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm ltr focus:outline-none focus:ring-2 focus:ring-slate-900">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">كلمة المرور</label>
+            <input id="login-pass" type="password" required placeholder="••••••••" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm ltr focus:outline-none focus:ring-2 focus:ring-slate-900">
+          </div>
+          <div id="login-error" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium"></div>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition">دخول</button>
+        </form>
+      </div>
+
+      <div id="mail-client-box" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-slate-900 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="mail-active-user" class="font-semibold text-sm ltr"></span>
+            <span id="mail-active-role" class="text-xs text-slate-300"></span>
+          </div>
+          <button id="mail-logout-btn" class="px-3 py-1 rounded bg-slate-700 hover:bg-slate-600 text-xs font-semibold">تسجيل الخروج</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 min-h-[460px]">
+          <div class="md:col-span-2 bg-slate-50 border-b md:border-b-0 md:border-l border-slate-200 p-3 flex md:flex-col gap-1.5 text-sm">
+            <button data-folder="inbox" class="folder-btn flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900 text-white font-medium text-xs sm:text-sm"><span>الوارد</span><span id="cnt-inbox" class="text-xs opacity-80">0</span></button>
+            <button data-folder="sent" class="folder-btn flex items-center justify-between px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-200 font-medium text-xs sm:text-sm"><span>المرسل</span><span id="cnt-sent" class="text-xs opacity-70">0</span></button>
+            <button data-folder="trash" class="folder-btn flex items-center justify-between px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-200 font-medium text-xs sm:text-sm"><span>المهملات</span><span id="cnt-trash" class="text-xs opacity-70">0</span></button>
+          </div>
+          <div class="md:col-span-4 border-b md:border-b-0 md:border-l border-slate-200 overflow-y-auto max-h-[500px]">
+            <div id="mail-list" class="divide-y divide-slate-200"></div>
+          </div>
+          <div class="md:col-span-6 p-5 bg-white">
+            <div id="mail-viewer" class="text-sm text-slate-500 h-full flex items-center justify-center">اختر رسالة لعرضها.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-slate-950 text-slate-400 text-xs py-6 px-4 border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>© 2026 شركة المدار للاستثمارات المالية — جميع الحقوق محفوظة</span>
+      <span>مدينة الروضة — تأسست عام 2016</span>
+    </div>
+  </footer>
+
+  <script>
+    const TEAM = [
+      { name: "طارق المنصور", role: "المؤسس ورئيس مجلس الإدارة", dept: "الإدارة العليا — الطابق 4", email: "t.almansour@almadar-invest.com", code: "M-01" },
+      { name: "زياد الحداد", role: "المدير المالي (CFO)", dept: "قسم المالية — الطابق 4", email: "z.haddad@almadar-invest.com", code: "M-04" },
+      { name: "لمياء الكيلاني", role: "مديرة العمليات (COO)", dept: "إدارة العمليات — الطابق 3", email: "l.kilani@almadar-invest.com", code: "M-02" },
+      { name: "نادر الصباغ", role: "المستشار القانوني الأول", dept: "الشؤون القانونية — الطابق 4", email: "n.sabbagh@almadar-invest.com", code: "M-03" },
+      { name: "رنا المنصور", role: "مديرة العلاقات العامة (PR)", dept: "العلاقات العامة — الطابق 2", email: "r.almansour@almadar-invest.com", code: "M-07" },
+      { name: "فؤاد بدران", role: "رئيس قسم الأمن بالمبنى", dept: "إدارة الأمن — الطابق الأرضي", email: "security@almadar-invest.com", code: "S-01" },
+      { name: "دينا سالم", role: "منسقة مكتب الرئيس", dept: "الإدارة العليا — الطابق 4", email: "d.salem@almadar-invest.com", code: "M-11" },
+      { name: "كريم ناصر", role: "مشرف أمن الفترة المسائية", dept: "إدارة الأمن — الطابق الأرضي", email: "k.nasser@almadar-invest.com", code: "S-02" },
+      { name: "ياسر حمدان", role: "مهندس صيانة ومرافق", dept: "الشؤون الهندسية — المرآب والمرافق", email: "y.hamdan@almadar-invest.com", code: "T-01" },
+      { name: "سلمى الدباغ", role: "محاسبة أولى — الصناديق", dept: "قسم المالية — الطابق 4", email: "s.dabbagh@almadar-invest.com", code: "F-02" },
+      { name: "عمر البشير", role: "محلل مخاطر واستثمار", dept: "قسم المالية — الطابق 3", email: "o.bashir@almadar-invest.com", code: "F-05" },
+      { name: "هدى الخطيب", role: "مديرة الموارد البشرية", dept: "الموارد البشرية — الطابق 2", email: "h.khatib@almadar-invest.com", code: "HR-01" },
+      { name: "مازن خليل", role: "مهندس أنظمة وشبكات", dept: "تقنية المعلومات — الطابق 1", email: "it@almadar-invest.com", code: "IT-01" },
+      { name: "نور الشريف", role: "أخصائية دعم تقني", dept: "تقنية المعلومات — الطابق 1", email: "support@almadar-invest.com", code: "IT-04" },
+      { name: "باسم النجار", role: "باحث قانوني وعقود", dept: "الشؤون القانونية — الطابق 4", email: "b.najjar@almadar-invest.com", code: "L-03" },
+      { name: "ليان عساف", role: "أخصائية تواصل إعلامي", dept: "العلاقات العامة — الطابق 2", email: "l.assaf@almadar-invest.com", code: "PR-02" },
+      { name: "وائل مراد", role: "منسق عمليات وامتثال", dept: "إدارة العمليات — الطابق 3", email: "w.murad@almadar-invest.com", code: "OP-06" },
+      { name: "غادة سليمان", role: "مسؤولة استقبال وخدمة عملاء", dept: "الاستقبال الرئيسي — الطابق الأرضي", email: "reception@almadar-invest.com", code: "A-01" }
+    ];
+
+    const CARD_LOGS = [
+      { t: "08:15 ص", min: 495, id: "M-01", name: "طارق المنصور", loc: "البوابة الرئيسية", dir: "دخول", note: "طبيعي", type: "ok" },
+      { t: "08:32 ص", min: 512, id: "M-04", name: "زياد الحداد", loc: "البوابة الرئيسية", dir: "دخول", note: "طبيعي", type: "ok" },
+      { t: "08:40 ص", min: 520, id: "M-02", name: "لمياء الكيلاني", loc: "البوابة الرئيسية", dir: "دخول", note: "طبيعي", type: "ok" },
+      { t: "08:55 ص", min: 535, id: "M-03", name: "نادر الصباغ", loc: "البوابة الرئيسية", dir: "دخول", note: "طبيعي", type: "ok" },
+      { t: "09:10 ص", min: 550, id: "M-07", name: "رنا المنصور", loc: "البوابة الرئيسية", dir: "دخول", note: "طبيعي", type: "ok" },
+      { t: "09:18 ص", min: 558, id: "M-11", name: "دينا سالم", loc: "الطابق الرابع", dir: "دخول", note: "مكتب الرئيس", type: "ok" },
+      { t: "10:05 ص", min: 605, id: "M-04", name: "زياد الحداد", loc: "الطابق الرابع", dir: "دخول", note: "قسم المالية", type: "ok" },
+      { t: "01:30 م", min: 810, id: "M-02", name: "لمياء الكيلاني", loc: "الطابق الرابع", dir: "دخول", note: "قاعة الاجتماعات", type: "ok" },
+      { t: "04:15 م", min: 975, id: "M-03", name: "نادر الصباغ", loc: "الطابق الرابع", dir: "دخول", note: "أرشيف العقود", type: "ok" },
+      { t: "06:20 م", min: 1100, id: "M-07", name: "رنا المنصور", loc: "البوابة الرئيسية", dir: "خروج", note: "انصراف مسائي", type: "ok" },
+      { t: "06:40 م", min: 1120, id: "M-11", name: "دينا سالم", loc: "الطابق الرابع", dir: "خروج", note: "انصراف مسائي", type: "ok" },
+      { t: "06:50 م", min: 1130, id: "M-02", name: "لمياء الكيلاني", loc: "البوابة الرئيسية", dir: "خروج", note: "انصراف مسائي", type: "ok" },
+      { t: "07:05 م", min: 1145, id: "M-03", name: "نادر الصباغ", loc: "البوابة الرئيسية", dir: "خروج", note: "انصراف مسائي", type: "ok" },
+      { t: "07:20 م", min: 1160, id: "S-01", name: "فؤاد بدران", loc: "البوابة الرئيسية", dir: "دخول", note: "بداية الوردية المسائية", type: "ok" },
+      { t: "07:30 م", min: 1170, id: "M-04", name: "زياد الحداد", loc: "البوابة الرئيسية", dir: "خروج", note: "خروج بالسيارة", type: "ok" },
+      { t: "08:31 م", min: 1231, id: "S-01", name: "فؤاد بدران", loc: "المرآب السفلي (-1)", dir: "دخول", note: "بلاغ تسرب مياه", type: "warn" },
+      { t: "08:31 م", min: 1231, id: "T-01", name: "ياسر حمدان", loc: "المرآب السفلي (-1)", dir: "دخول", note: "صيانة طارئة", type: "warn" },
+      { t: "08:42 م", min: 1242, id: "V-09", name: "غير معرّف (بطاقة احتياطية)", loc: "الطابق الرابع", dir: "دخول", note: "باب سلم الطوارئ الداخلي", type: "alert" },
+      { t: "08:55 م", min: 1255, id: "V-09", name: "غير معرّف (بطاقة احتياطية)", loc: "الطابق الرابع", dir: "خروج", note: "باب سلم الطوارئ الداخلي", type: "alert" },
+      { t: "09:05 م", min: 1265, id: "S-01", name: "فؤاد بدران", loc: "المرآب السفلي (-1)", dir: "خروج", note: "انتهاء إصلاح التسرب", type: "ok" },
+      { t: "10:30 م", min: 1350, id: "S-02", name: "كريم ناصر", loc: "الطابق الرابع", dir: "دخول", note: "جولة تفقدية مسائية", type: "warn" }
+    ];
+
+    const ELEV_LOGS = [
+      { t: "06:41 م", unit: "المصعد الرئيسي", from: "الطابق 4", to: "الأرضي", desc: "مغادرة دينا سالم (M-11)" },
+      { t: "07:31 م", unit: "المصعد الرئيسي", from: "الطابق 4", to: "الأرضي", desc: "مغادرة زياد الحداد (M-04)" },
+      { t: "08:31 م", unit: "مصعد الخدمة", from: "الأرضي", to: "المرآب (-1)", desc: "نزول فؤاد بدران (S-01) وياسر حمدان (T-01) لبلاغ التسرب" },
+      { t: "08:43 م", unit: "كاميرا C-04", from: "ممر الرابع", to: "النظام", desc: "انقطاع تقني قصير في التسجيل لمدة دقيقة و40 ثانية" },
+      { t: "09:05 م", unit: "مصعد الخدمة", from: "المرآب (-1)", to: "الأرضي", desc: "صعود فؤاد بدران (S-01)" },
+      { t: "10:29 م", unit: "المصعد الرئيسي", from: "الأرضي", to: "الطابق 4", desc: "صعود كريم ناصر (S-02) للجولة التفقدية" }
+    ];
+
+    const MAIL_ACCOUNTS = {
+      "t.almansour@almadar-invest.com": {
+        pass: "Nomou2016",
+        role: "رئيس مجلس الإدارة",
+        inbox: [
+          { id: "t1", unread: true, from: "audit@external-review.com", date: "14 أكتوبر — 04:10 م", subj: "تنبيه عاجل: تحويلات غير موثقة في صندوق النمو الذكي", body: "السيد طارق المنصور،\n\nخلال المراجعة التمهيدية لصندوق النمو الذكي قبل صفقة الاندماج، رُصدت 4 تحويلات مالية متكررة بإجمالي 1,850,000 دولار لصالح جهة تُدعى «أفق للتوريدات الاستشارية»، دون عقود مسجلة في القسم القانوني.\n\nنوصي بتجميد التوقيع صباح الجمعة 16 أكتوبر لحين فحص صلاحيات الاعتماد المالي.\n\nمكتب التدقيق الخارجي" },
+          { id: "t2", unread: false, from: "l.kilani@almadar-invest.com", date: "13 أكتوبر — 06:15 م", subj: "بخصوص اجتماع اليوم وتجميد الترقية", body: "أستاذ طارق،\nأعتذر إن ارتفع صوتي اليوم، لكنني بذلت مجهوداً كبيراً في تجهيز صفقة الاندماج طوال العام. آمل إعادة النظر في قرار الترقية بعد توقيع الجمعة.\n\nلمياء الكيلاني" },
+          { id: "t3", unread: false, from: "n.sabbagh@almadar-invest.com", date: "14 أكتوبر — 12:30 م", subj: "توضيح حول مسودة العقد القديمة", body: "السيد طارق،\nأؤكد لحضرتك أن المسودة المذكورة ملغاة منذ عامين وقد أُرفقت بالخطأ من أرشيف مساعد سابق.\n\nنادر الصباغ" },
+          { id: "t4", unread: false, from: "r.almansour@almadar-invest.com", date: "14 أكتوبر — 07:00 م", subj: "الميزانية الدعائية لحملة الاندماج", body: "عمّي العزيز،\nأرسلت لك الفواتير المعدّلة لتقليص التجاوز إلى النصف.\n\nرنا" }
+        ],
+        sent: [
+          { id: "ts1", unread: false, from: "t.almansour@almadar-invest.com", date: "15 أكتوبر — 05:45 م", subj: "تعديل عاجل: جدول اجتماع لجنة التدقيق (الجمعة 9:00 ص)", body: "السادة أعضاء مجلس الإدارة ولجنة التدقيق،\nأُبلغكم بتعديل بند الاجتماع الأول غداً الجمعة الساعة 9:00 صباحاً ليشمل عرض ملف عاجل حول حسابات «صندوق النمو الذكي» قبل توقيع صفقة الاندماج.\n\nطارق المنصور" }
+        ],
+        trash: [
+          { id: "tt1", unread: true, from: "it@almadar-invest.com", date: "05 أكتوبر — 09:00 ص", subj: "هام: كلمة المرور المؤقتة بعد تحديث خادم البريد", body: "الزملاء الكرام،\n\nتمت ترقية نظام البريد الإلكتروني الداخلي بنجاح. أُعيد ضبط جميع الحسابات مؤقتاً على كلمة المرور المشتركة التالية:\n\nAlmadar2026#\n\nنرجو من الجميع تسجيل الدخول وتغيير كلمة المرور فوراً لحماية بيانات الشركة.\n\nإدارة تقنية المعلومات" }
+        ]
+      },
+      "z.haddad@almadar-invest.com": {
+        pass: "Almadar2026#",
+        role: "المدير المالي (CFO)",
+        inbox: [
+          { id: "z1", unread: true, from: "orders@alshifa-pharmacy.com", date: "14 أكتوبر — 10:00 ص", subj: "تأكيد طلبك الإلكتروني رقم SHF-2026-9941", body: "مرحباً الأستاذ زياد الحداد،\n\nتم تأكيد طلبكم الإلكتروني بنجاح:\n• الصنف: أتينوكور 100 (علبة واحدة — 30 قرصاً)\n• حالة الطلب: جاهز للاستلام الشخصي من الفرع الرئيسي\n• طريقة الدفع: بطاقة بنكية\n\nشكراً لتعاملكم مع صيدلية «الشفاء الحديثة»." },
+          { id: "z2", unread: true, from: "billing@ofoq-supply.com", date: "29 سبتمبر — 03:20 م", subj: "تأكيد استلام الحوالة الرابعة (TR-7094)", body: "الأستاذ زياد،\n\nنؤكد استلام الحوالة الرابعة بقيمة 440,000 دولار في حساب شركة «أفق للتوريدات الاستشارية»، وبذلك يصل إجمالي التحويلات المسجلة إلى 1,850,000 دولار.\n\nنؤكد التزامنا بالسرية التامة." },
+          { id: "z3", unread: false, from: "reservations@yasmin-rest.com", date: "15 أكتوبر — 09:00 م", subj: "تذكير بحجز طاولة لشخص واحد — مطعم الياسمين", body: "الأستاذ زياد، تم تسجيل حضوركم في فرع الوسط." }
+        ],
+        sent: [
+          { id: "zs1", unread: false, from: "z.haddad@almadar-invest.com", date: "13 أكتوبر — 08:10 م", subj: "رد: استفسار حول فواتير الاستشارات الخارجية", body: "يرجى إبقاء ملفات «أفق للتوريدات» خارج حزمة التدقيق الخارجي هذا الأسبوع حتى أراجعها شخصياً بعد توقيع صفقة الاندماج صباح الجمعة.\n\nزياد الحداد" }
+        ],
+        trash: []
+      },
+      "l.kilani@almadar-invest.com": { locked: true },
+      "n.sabbagh@almadar-invest.com": { locked: true },
+      "r.almansour@almadar-invest.com": { locked: true }
+    };
+
+    let mailUser = null, mailFolder = "inbox", activeMailId = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => t.classList.add("hidden"), 3000);
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".view-section").forEach(s => s.classList.add("hidden"));
+      const el = document.getElementById(`view-${name}`);
+      if (el) el.classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+      try { history.replaceState(null, "", `#${name}`); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-view]").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    function renderTeam() {
+      document.getElementById("team-grid").innerHTML = TEAM.map(m => `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:border-amber-400 transition">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-11 h-11 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center font-kufi font-bold text-base">${m.name[0]}</div>
+            <div>
+              <h3 class="font-kufi font-bold text-sm text-slate-900">${m.name}</h3>
+              <p class="text-xs text-amber-700 font-medium">${m.role}</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 mb-2">${m.dept}</p>
+          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
+            <span class="ltr text-slate-500">${m.email}</span>
+            <span class="ltr font-semibold text-slate-700">${m.code}</span>
+          </div>
+        </div>`).join("");
+    }
+
+    function renderCardLogs() {
+      const q = document.getElementById("log-search").value.trim().toLowerCase();
+      const fl = document.getElementById("log-floor").value;
+      const tm = document.getElementById("log-time").value;
+      const filtered = CARD_LOGS.filter(r =>
+        (!q || r.id.toLowerCase().includes(q) || r.name.toLowerCase().includes(q) || r.note.toLowerCase().includes(q)) &&
+        (fl === "all" || r.loc === fl) &&
+        (tm === "all" || (tm === "evening" && r.min >= 1080) || (tm === "after8" && r.min >= 1200))
+      );
+      document.getElementById("card-log-body").innerHTML = filtered.length ? filtered.map(r => {
+        const cls = r.type === "alert" ? "bg-red-50/70" : (r.type === "warn" ? "bg-amber-50/50" : "hover:bg-slate-50");
+        const bdg = r.type === "alert" ? "badge-alert" : (r.type === "warn" ? "badge-warn" : "badge-ok");
+        return `<tr class="${cls}">
+          <td class="px-3 py-2.5 font-semibold whitespace-nowrap">${r.t}</td>
+          <td class="px-3 py-2.5"><span class="ltr font-bold px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-xs">${r.id}</span></td>
+          <td class="px-3 py-2.5 font-medium">${r.name}</td>
+          <td class="px-3 py-2.5">${r.loc}</td>
+          <td class="px-3 py-2.5">${r.dir}</td>
+          <td class="px-3 py-2.5"><span class="inline-block px-2 py-0.5 rounded-full text-xs font-medium ${bdg}">${r.note}</span></td>
+        </tr>`;
+      }).join("") : `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">لا توجد نتائج مطابقة.</td></tr>`;
+    }
+
+    function renderElevLogs() {
+      document.getElementById("elev-log-body").innerHTML = ELEV_LOGS.map(r => `
+        <tr class="${r.unit.includes("C-04") ? "bg-amber-50" : "hover:bg-slate-50"}">
+          <td class="px-3 py-2.5 font-semibold whitespace-nowrap">${r.t}</td>
+          <td class="px-3 py-2.5 font-medium">${r.unit}</td>
+          <td class="px-3 py-2.5">${r.from}</td>
+          <td class="px-3 py-2.5">${r.to}</td>
+          <td class="px-3 py-2.5 text-slate-700">${r.desc}</td>
+        </tr>`).join("");
+    }
+
+    document.getElementById("log-search").addEventListener("input", renderCardLogs);
+    document.getElementById("log-floor").addEventListener("change", renderCardLogs);
+    document.getElementById("log-time").addEventListener("change", renderCardLogs);
+
+    document.getElementById("subtab-cards").addEventListener("click", () => {
+      document.getElementById("panel-cards").classList.remove("hidden");
+      document.getElementById("panel-elev").classList.add("hidden");
+      document.getElementById("subtab-cards").className = "px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm";
+      document.getElementById("subtab-elev").className = "px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900";
+    });
+    document.getElementById("subtab-elev").addEventListener("click", () => {
+      document.getElementById("panel-cards").classList.add("hidden");
+      document.getElementById("panel-elev").classList.remove("hidden");
+      document.getElementById("subtab-elev").className = "px-3 py-1.5 rounded-md bg-white text-slate-900 shadow-sm";
+      document.getElementById("subtab-cards").className = "px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900";
+    });
+
+    document.getElementById("contact-form").addEventListener("submit", e => {
+      e.preventDefault();
+      e.target.reset();
+      showToast("تم إرسال رسالتك إلى فريق العلاقات العامة بنجاح.");
+    });
+
+    document.getElementById("mail-login-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("login-pass").value.trim();
+      const err = document.getElementById("login-error");
+      const acc = MAIL_ACCOUNTS[email];
+      if (!acc) { err.textContent = "هذا الحساب غير مسجل على نطاق الشركة."; err.classList.remove("hidden"); return; }
+      if (acc.locked) { err.textContent = "كلمة المرور غير صحيحة — تم تغيير كلمة المرور من قِبل المستخدم."; err.classList.remove("hidden"); return; }
+      if (acc.pass !== pass) { err.textContent = "كلمة المرور غير صحيحة."; err.classList.remove("hidden"); return; }
+      err.classList.add("hidden");
+      mailUser = email; mailFolder = "inbox"; activeMailId = null;
+      document.getElementById("mail-login-box").classList.add("hidden");
+      document.getElementById("mail-client-box").classList.remove("hidden");
+      document.getElementById("mail-active-user").textContent = email;
+      document.getElementById("mail-active-role").textContent = `— ${acc.role}`;
+      renderMail();
+    });
+
+    document.getElementById("mail-logout-btn").addEventListener("click", () => {
+      mailUser = null;
+      document.getElementById("login-pass").value = "";
+      document.getElementById("mail-client-box").classList.add("hidden");
+      document.getElementById("mail-login-box").classList.remove("hidden");
+    });
+
+    document.querySelectorAll(".folder-btn").forEach(btn => {
+      btn.addEventListener("click", () => { mailFolder = btn.dataset.folder; activeMailId = null; renderMail(); });
+    });
+
+    function renderMail() {
+      const acc = MAIL_ACCOUNTS[mailUser];
+      if (!acc) return;
+      document.getElementById("cnt-inbox").textContent = acc.inbox.length;
+      document.getElementById("cnt-sent").textContent = acc.sent.length;
+      document.getElementById("cnt-trash").textContent = acc.trash.length;
+      document.querySelectorAll(".folder-btn").forEach(b => {
+        b.className = b.dataset.folder === mailFolder
+          ? "folder-btn flex items-center justify-between px-3 py-2 rounded-lg bg-slate-900 text-white font-medium text-xs sm:text-sm"
+          : "folder-btn flex items-center justify-between px-3 py-2 rounded-lg text-slate-700 hover:bg-slate-200 font-medium text-xs sm:text-sm";
+      });
+      const list = acc[mailFolder] || [];
+      const listEl = document.getElementById("mail-list");
+      if (!list.length) {
+        listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400">المجلد فارغ.</div>`;
+        document.getElementById("mail-viewer").innerHTML = `<div class="text-sm text-slate-400">لا توجد رسائل للعرض.</div>`;
+        return;
+      }
+      listEl.innerHTML = list.map(m => `
+        <button type="button" data-mail-id="${m.id}" class="mail-row ${m.id === activeMailId ? "active" : ""} ${m.unread ? "unread" : ""} w-full text-right p-3.5 hover:bg-slate-50 transition block">
+          <div class="flex justify-between items-center text-[11px] text-slate-500 mb-1">
+            <span class="ltr truncate max-w-[65%]">${m.from}</span>
+            <span>${m.date.split("—")[0]}</span>
+          </div>
+          <div class="mail-subj text-xs sm:text-sm text-slate-800 leading-snug">${m.subj}</div>
+        </button>`).join("");
+      listEl.querySelectorAll("[data-mail-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeMailId = btn.dataset.mailId;
+          const msg = list.find(x => x.id === activeMailId);
+          if (msg) msg.unread = false;
+          renderMail();
+        });
+      });
+      const sel = list.find(x => x.id === activeMailId);
+      document.getElementById("mail-viewer").innerHTML = sel ? `
+        <div class="w-full h-full flex flex-col">
+          <div class="border-b border-slate-200 pb-3 mb-4">
+            <h3 class="font-kufi font-bold text-base text-slate-900 mb-1">${sel.subj}</h3>
+            <div class="flex flex-wrap justify-between gap-2 text-xs text-slate-500">
+              <span><strong>من:</strong> <span class="ltr">${sel.from}</span></span>
+              <span>${sel.date}</span>
+            </div>
+          </div>
+          <div class="text-sm text-slate-800 leading-loose whitespace-pre-line">${sel.body}</div>
+        </div>` : `<div class="text-sm text-slate-400">اختر رسالة لعرضها.</div>`;
+    }
+
+    renderTeam();
+    renderCardLogs();
+    renderElevLogs();
+    const h = location.hash.replace("#", "");
+    if (["home", "projects", "team", "news", "contact", "security", "mail"].includes(h)) switchView(h);
+  </script>
+</body>
+</html>
